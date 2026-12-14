@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 380">
+<title>Cisco VLAN lab topology</title>
+<rect width="540" height="380" rx="16" fill="#0d302a"/>
+<g font-family="system-ui,sans-serif" fill="#f2faf6">
+<text x="28" y="42" font-size="23" font-weight="700">Cisco VLAN lab topology</text>
+<g stroke="#75d7af" stroke-width="3" fill="none">
+<path d="M155 105H370 M155 136V213 M155 265V280H128V303 M155 280H406V303"/>
+</g>
+<g fill="#18483c" stroke="#68b597" stroke-width="2">
+<rect x="70" y="77" width="170" height="59" rx="11"/><rect x="365" y="77" width="110" height="59" rx="11"/>
+<rect x="70" y="210" width="170" height="55" rx="10"/>
+<rect x="34" y="303" width="188" height="49" rx="9"/><rect x="312" y="303" width="188" height="49" rx="9"/>
+</g>
+<g text-anchor="middle" font-size="21" font-weight="600">
+<text x="155" y="114">R1</text><text x="420" y="114">R2</text><text x="155" y="245">SG300-20</text>
+<text x="128" y="335">IT · VLAN 10</text><text x="406" y="335">HR · VLAN 20</text>
+</g>
+<g fill="#b9e4d5" font-size="17"><text x="180" y="181">802.1Q trunk</text><text x="247" y="92">/30 transit</text></g>
+</g></svg>
