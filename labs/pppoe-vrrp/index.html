@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preload" as="image" href="../../icon.svg"><link rel="stylesheet" href="../../style.css" data-precedence="next"><title>Dual-ISP PPPoE failover with MikroTik VRRP and EPON</title><meta name="description" content="I designed a dual-ISP PPPoE access lab with MikroTik VRRP, VLAN trunks, a Catalyst 2950 and a BDCOM EPON OLT, and documented client connectivity and failover checks."><link rel="canonical" href="https://mdraihanalirifat.github.io/Portfolio-Website-/labs/pppoe-vrrp/"><meta property="og:title" content="Dual-ISP PPPoE failover with MikroTik VRRP and EPON"><meta property="og:description" content="I designed a dual-ISP PPPoE access lab with MikroTik VRRP, VLAN trunks, a Catalyst 2950 and a BDCOM EPON OLT, and documented client connectivity and failover checks."><meta property="og:type" content="article"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Dual-ISP PPPoE failover with MikroTik VRRP and EPON"><meta name="twitter:description" content="I designed a dual-ISP PPPoE access lab with MikroTik VRRP, VLAN trunks, a Catalyst 2950 and a BDCOM EPON OLT, and documented client connectivity and failover checks."><link rel="icon" href="../../icon.svg"><script src="../../site.js" defer></script><style>.vrrp-plan{width:100%;border-collapse:collapse;margin:1rem 0 1.5rem}.vrrp-plan th,.vrrp-plan td{text-align:left;vertical-align:top;padding:.65rem;border:1px solid var(--line)}.vrrp-plan th{background:var(--card)}.prose pre{margin-bottom:1.25rem;border-radius:8px}</style></head><body><div hidden=""></div><a href="#main" class="skip">Skip to content</a><header><div class="wrap bar"><a class="brand" href="../../"><img width="34" height="34" src="../../icon.svg" alt="">Raihan</a><nav id="nav" class=""><a href="../../#labs">Labs</a><a href="../../blog/">Blog</a><a href="../../#experience">Experience</a><a href="../../#skills">Skills</a><a href="../../#about">About</a><a href="../../#contact">Contact</a></nav><button class="theme" aria-label="Switch light or dark theme" title="Switch theme"><svg width="22" height="22" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"></circle><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"></path></svg></button><button class="menu" aria-controls="nav" aria-expanded="false">Menu</button></div></header><main id="main" class="wrap narrow"><a href="../../#labs">All case studies</a><h1>Dual-ISP PPPoE failover with MikroTik VRRP and EPON</h1><p>I designed a dual-ISP PPPoE access lab with MikroTik VRRP, VLAN trunks, a Catalyst 2950 and a BDCOM EPON OLT, and documented client connectivity and failover checks.</p><div class="tags"><span>MikroTik</span><span>VRRP</span><span>PPPoE</span><span>Catalyst 2950</span><span>BDCOM EPON</span></div><section class="prose">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preload" as="image" href="../../icon.svg"><link rel="stylesheet" href="../../style.css" data-precedence="next"><title>Dual-ISP PPPoE failover with MikroTik VRRP and EPON</title><meta name="description" content="I designed a dual-ISP PPPoE access lab with MikroTik VRRP, VLAN trunks, a Catalyst 2950 and a BDCOM EPON OLT, and documented client connectivity and failover checks."><link rel="canonical" href="https://mdraihanalirifat.github.io/Portfolio-Website-/labs/pppoe-vrrp/"><meta property="og:title" content="Dual-ISP PPPoE failover with MikroTik VRRP and EPON"><meta property="og:description" content="I designed a dual-ISP PPPoE access lab with MikroTik VRRP, VLAN trunks, a Catalyst 2950 and a BDCOM EPON OLT, and documented client connectivity and failover checks."><meta property="og:type" content="article"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Dual-ISP PPPoE failover with MikroTik VRRP and EPON"><meta name="twitter:description" content="I designed a dual-ISP PPPoE access lab with MikroTik VRRP, VLAN trunks, a Catalyst 2950 and a BDCOM EPON OLT, and documented client connectivity and failover checks."><link rel="icon" href="../../icon.svg"><script src="../../site.js" defer></script><style>.vrrp-plan{width:100%;border-collapse:collapse;margin:1rem 0 1.5rem}.vrrp-plan th,.vrrp-plan td{text-align:left;vertical-align:top;padding:.65rem;border:1px solid var(--line)}.vrrp-plan th{background:var(--card)}.prose pre{margin-bottom:1.25rem;border-radius:8px}</style><style>.config-command{border:1px solid var(--line);border-radius:8px;white-space:pre;overflow-x:auto;margin:.5rem 0 1.25rem;font-size:.88rem;line-height:1.65}.config-nav{display:flex;flex-wrap:wrap;gap:.5rem 1rem;margin:.75rem 0 1.5rem;padding:0;list-style:none}.config-nav li{margin:0}.config-group{scroll-margin-top:100px}.config-group h3{margin-top:1.35rem}.config-note{padding:.75rem 1rem;border-left:3px solid var(--accent);background:var(--card);margin:1rem 0}.config-command code{white-space:pre}</style></head><body><div hidden=""></div><a href="#main" class="skip">Skip to content</a><header><div class="wrap bar"><a class="brand" href="../../"><img width="34" height="34" src="../../icon.svg" alt="">Raihan</a><nav id="nav" class=""><a href="../../#labs">Labs</a><a href="../../blog/">Blog</a><a href="../../#experience">Experience</a><a href="../../#skills">Skills</a><a href="../../#about">About</a><a href="../../#contact">Contact</a></nav><button class="theme" aria-label="Switch light or dark theme" title="Switch theme"><svg width="22" height="22" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"></circle><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"></path></svg></button><button class="menu" aria-controls="nav" aria-expanded="false">Menu</button></div></header><main id="main" class="wrap narrow"><a href="../../#labs">All case studies</a><h1>Dual-ISP PPPoE failover with MikroTik VRRP and EPON</h1><p>I designed a dual-ISP PPPoE access lab with MikroTik VRRP, VLAN trunks, a Catalyst 2950 and a BDCOM EPON OLT, and documented client connectivity and failover checks.</p><div class="tags"><span>MikroTik</span><span>VRRP</span><span>PPPoE</span><span>Catalyst 2950</span><span>BDCOM EPON</span></div><section class="prose">
 <figure class="labFigure"><a href="../../lab-photos/vrrp-path.svg"><img width="640" height="340" src="../../lab-photos/vrrp-path.svg" alt="Dual ISP routers feed a Catalyst 2950 trunk, a BDCOM P3310D OLT, and two EPON subscriber VLANs."></a><figcaption><small>Updated lab topology</small>MT-1 is preferred for VLAN 10 (IT); MT-2 is preferred for VLAN 20 (HR). The diagram shows the intended roles and physical paths.</figcaption></figure>
 <h2>Objective and equipment</h2>
 <p>I designed this physical access-network lab to distribute four PPPoE clients across two MikroTik routers and provide an alternate termination point if one router becomes unavailable. The topology combines two ISP uplinks, a Cisco Catalyst 2950 core switch, a BDCOM P3310D EPON OLT, two fiber splitters and four ONUs.</p>
@@ -15,7 +15,176 @@
 <figure class="labFigure"><a href="../../lab-photos/pppoe-vrrp-rack.jpg"><img width="1152" height="1536" loading="lazy" src="../../lab-photos/pppoe-vrrp-rack.jpg" alt="Physical lab rack with a BDCOM OLT, MikroTik routers, Cisco switches and fiber and Ethernet cabling."></a><figcaption><small>Original lab photo · December 2026</small>BDCOM P3310-series OLT, MikroTik equipment, Cisco switches and interconnected fiber and Ethernet cabling.</figcaption></figure>
 <h2>Connectivity and troubleshooting observations</h2>
 <ul><li>A Windows PPPoE client received 172.16.16.118 with a /32 mask. Its traceroute toward Google shows responses beyond the first hop, 172.16.16.1, demonstrating traffic passing through the subscriber gateway during that test.</li><li>The lab notes report one master and one backup VRRP role in WinBox, and 5/5 ping replies from the switch to both a management address and 1.1.1.1. These are reported checks, not independently captured in the supplied photos.</li><li>The notes also record a Windows error 651 during one connection attempt and Internet access on a separate attempt. I would check optical link and ONU registration, VLAN continuity, PPPoE discovery, authentication and the assigned PPP profile rather than assume a single cause.</li></ul>
-<h2>Verification commands</h2>
+<h2 id="configuration">Step-by-step lab configuration</h2><div class="config-note"><strong>Source and status:</strong> Commands are organized from the 25 December 2026 dual-ISP PPPoE document and the earlier updated-IP document. The latest command blocks take precedence where they differ; earlier ONU and trunk options are identified separately. These are sanitized configuration drafts, not a tested production-ready script. Replace placeholders, back up running configurations and verify device/firmware support before applying. The original documents give inconsistent VRRP parent interfaces and management IPs; the latest configuration is shown here with those differences explained.</div>
+<ul class="config-nav"><li><a href="#mt-1">MT-1</a></li><li><a href="#mt-2">MT-2</a></li><li><a href="#core-switch">Catalyst 2950</a></li><li><a href="#olt">BDCOM OLT</a></li><li><a href="#subscriber">Subscriber PCs</a></li><li><a href="#verification">Verification</a></li></ul>
+<div class="config-group" id="mt-1"><h2>MikroTik 1 (MT-1)</h2><p>Connect ISP-1 to ether1 and ether2 to Catalyst Fa0/1. MT-1 is intended to be preferred for VLAN 10 and backup for VLAN 20.</p><p>The source also mentions importing reviewed <code>.rsc</code> files on clean routers: <code>/import file-name=MT-1.rsc</code> and <code>/import file-name=MT-2.rsc</code>. These commands require separately prepared, reviewed files; no import files are provided on this page. For manual setup use the numbered steps below instead.</p><h3>Step 1 — Set identity</h3><pre class="config-command"><code>/system identity set name=MT-1</code></pre>
+<h3>Step 2 — Configure WAN DHCP and NAT</h3><pre class="config-command"><code>/ip dhcp-client
+add interface=ether1 add-default-route=yes use-peer-dns=yes disabled=no
+/ip firewall nat
+add chain=srcnat action=masquerade out-interface=ether1</code></pre>
+<h3>Step 3 — Create tagged VLANs and assign router addresses</h3><p>The latest command draft uses 172.16.99.1; the earlier photographed lab notes report 172.16.99.5. Confirm the actual management address before applying.</p><pre class="config-command"><code>/interface vlan
+add name=MGMT interface=ether2 vlan-id=99
+add name=IT interface=ether2 vlan-id=10
+add name=HR interface=ether2 vlan-id=20
+/ip address
+add address=172.16.99.1/24 interface=MGMT
+add address=172.16.1.3/24 interface=IT
+add address=172.16.16.3/24 interface=HR</code></pre>
+<h3>Step 4 — Create non-overlapping PPP pools</h3><pre class="config-command"><code>/ip pool
+add name=IT-Network ranges=172.16.1.101-172.16.1.200
+add name=HR-Network ranges=172.16.16.101-172.16.16.200</code></pre>
+<h3>Step 5 — Create PPP profiles</h3><pre class="config-command"><code>/ppp profile
+add name=GOLD-IT local-address=172.16.1.1 remote-address=IT-Network dns-server=8.8.8.8
+add name=GOLD-HR local-address=172.16.16.1 remote-address=HR-Network dns-server=1.1.1.1</code></pre>
+<h3>Step 6 — Create the four subscriber accounts</h3><p>The public examples use synthetic account names and password placeholders. Configure matching credentials for each subscriber on both routers; use a different unique password for each account.</p><pre class="config-command"><code>/ppp secret
+add name=lab-it1 password="REPLACE_IT1_PASSWORD" service=pppoe profile=GOLD-IT
+add name=lab-it2 password="REPLACE_IT2_PASSWORD" service=pppoe profile=GOLD-IT
+add name=lab-hr1 password="REPLACE_HR1_PASSWORD" service=pppoe profile=GOLD-HR
+add name=lab-hr2 password="REPLACE_HR2_PASSWORD" service=pppoe profile=GOLD-HR</code></pre>
+<h3>Step 7 — Configure the VRRP instances and virtual addresses</h3><p>These lines reproduce the latest document’s intended IT/HR-interface design. Check virtual-address prefix handling against your RouterOS version; confirm there is no duplicate address conflict.</p><pre class="config-command"><code>/interface vrrp
+add name=IT-PR interface=IT vrid=10 priority=150 preemption-mode=yes
+add name=HR-SC interface=HR vrid=20 priority=100 preemption-mode=yes
+/ip address
+add address=172.16.1.1/24 interface=IT-PR
+add address=172.16.16.1/24 interface=HR-SC</code></pre>
+<h3>Step 8 — Configure the PPPoE servers</h3><p>The latest draft attaches the services to VRRP interfaces. Confirm whether your installed RouterOS supports this attachment and PPPoE discovery behaves correctly in each VRRP state. Do not assume standby suppression or failover is automatic.</p><pre class="config-command"><code>/interface pppoe-server server
+add service-name=IT-Service interface=IT-PR default-profile=GOLD-IT disabled=no
+add service-name=HR-Service interface=HR-SC default-profile=GOLD-HR disabled=no</code></pre>
+</div><div class="config-group" id="mt-2"><h2>MikroTik 2 (MT-2)</h2><p>Connect ISP-2 to ether1 and ether2 to Catalyst Fa0/2. MT-2 is intended to be preferred for VLAN 20 and backup for VLAN 10.</p><h3>Step 1 — Set identity</h3><pre class="config-command"><code>/system identity set name=MT-2</code></pre>
+<h3>Step 2 — Configure WAN DHCP and NAT</h3><pre class="config-command"><code>/ip dhcp-client
+add interface=ether1 add-default-route=yes use-peer-dns=yes disabled=no
+/ip firewall nat
+add chain=srcnat action=masquerade out-interface=ether1</code></pre>
+<h3>Step 3 — Create tagged VLANs and assign router addresses</h3><p>Use the management and subscriber addresses from the latest configuration draft.</p><pre class="config-command"><code>/interface vlan
+add name=MGMT interface=ether2 vlan-id=99
+add name=IT interface=ether2 vlan-id=10
+add name=HR interface=ether2 vlan-id=20
+/ip address
+add address=172.16.99.2/24 interface=MGMT
+add address=172.16.1.2/24 interface=IT
+add address=172.16.16.2/24 interface=HR</code></pre>
+<h3>Step 4 — Create non-overlapping PPP pools</h3><pre class="config-command"><code>/ip pool
+add name=IT-Network ranges=172.16.1.4-172.16.1.100
+add name=HR-Network ranges=172.16.16.4-172.16.16.100</code></pre>
+<h3>Step 5 — Create PPP profiles</h3><pre class="config-command"><code>/ppp profile
+add name=GOLD-IT local-address=172.16.1.1 remote-address=IT-Network dns-server=8.8.8.8
+add name=GOLD-HR local-address=172.16.16.1 remote-address=HR-Network dns-server=1.1.1.1</code></pre>
+<h3>Step 6 — Create the four subscriber accounts</h3><p>The public examples use synthetic account names and password placeholders. Configure matching credentials for each subscriber on both routers; use a different unique password for each account.</p><pre class="config-command"><code>/ppp secret
+add name=lab-it1 password="REPLACE_IT1_PASSWORD" service=pppoe profile=GOLD-IT
+add name=lab-it2 password="REPLACE_IT2_PASSWORD" service=pppoe profile=GOLD-IT
+add name=lab-hr1 password="REPLACE_HR1_PASSWORD" service=pppoe profile=GOLD-HR
+add name=lab-hr2 password="REPLACE_HR2_PASSWORD" service=pppoe profile=GOLD-HR</code></pre>
+<h3>Step 7 — Configure the VRRP instances and virtual addresses</h3><p>These lines reproduce the latest document’s intended IT/HR-interface design. Check virtual-address prefix handling against your RouterOS version; confirm there is no duplicate address conflict.</p><pre class="config-command"><code>/interface vrrp
+add name=IT-SC interface=IT vrid=10 priority=100 preemption-mode=yes
+add name=HR-PR interface=HR vrid=20 priority=150 preemption-mode=yes
+/ip address
+add address=172.16.1.1/24 interface=IT-SC
+add address=172.16.16.1/24 interface=HR-PR</code></pre>
+<h3>Step 8 — Configure the PPPoE servers</h3><p>The latest draft attaches the services to VRRP interfaces. Confirm whether your installed RouterOS supports this attachment and PPPoE discovery behaves correctly in each VRRP state. Do not assume standby suppression or failover is automatic.</p><pre class="config-command"><code>/interface pppoe-server server
+add service-name=IT-Service interface=IT-SC default-profile=GOLD-IT disabled=no
+add service-name=HR-Service interface=HR-PR default-profile=GOLD-HR disabled=no</code></pre>
+</div><div class="config-group" id="core-switch"><h2>Cisco Catalyst 2950 core switch</h2>
+<h3>Step 1 — Set identity and create VLANs</h3><pre class="config-command"><code>enable
+configure terminal
+hostname CORE-SW
+vlan 10
+ name IT
+exit
+vlan 20
+ name HR
+exit
+vlan 99
+ name MGMT
+exit</code></pre>
+<h3>Step 2 — Configure the management SVI</h3><pre class="config-command"><code>interface vlan 99
+ ip address 172.16.99.10 255.255.255.0
+ no shutdown
+exit</code></pre>
+<h3>Step 3 — Configure the MikroTik trunk ports</h3><pre class="config-command"><code>interface range Fa0/1 - 2
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,99
+exit</code></pre>
+<h3>Step 4 — Configure the proposed LACP uplink</h3><p>Confirm that the Catalyst IOS supports LACP active mode and that OLT G0/1 and G0/2 support compatible speed/duplex. If the proposed trunk bundle is unsupported, do not connect both links in parallel without a loop-safe design.</p><pre class="config-command"><code>interface range Fa0/3 - 4
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,99
+ channel-group 1 mode active
+exit
+interface port-channel 1
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,99
+exit</code></pre>
+<h3>Step 5 — Save the switch configuration</h3><pre class="config-command"><code>end
+copy running-config startup-config</code></pre></div><div class="config-group" id="olt"><h2>BDCOM OLT-P3310D</h2><p>Use the console and verify the firmware-specific commands with <code>?</code> before changing the running configuration.</p>
+<h3>Step 1 — Set identity and create VLANs</h3><pre class="config-command"><code>enable
+configure terminal
+hostname BDCOM-OLT
+vlan 10
+ name IT
+exit
+vlan 20
+ name HR
+exit
+vlan 99
+ name MGMT
+exit</code></pre>
+<h3>Step 2 — Configure the management address</h3><p>The updated draft lists 172.16.99.99; the earlier version lists 172.16.99.20. Confirm the intended address and avoid duplicates.</p><pre class="config-command"><code>interface vlan 99
+ ip address 172.16.99.99 255.255.255.0
+ no shutdown
+exit</code></pre>
+<h3>Step 3 — Configure the proposed LACP trunk</h3><pre class="config-command"><code>interface port-aggregator 1
+ switchport mode trunk
+ switchport trunk vlan-allowed 10,20,99
+exit
+interface range gigabitethernet 0/1-2
+ switchport mode trunk
+ switchport trunk vlan-allowed 10,20,99
+ aggregator-group 1 mode lacp
+ no shutdown
+exit</code></pre>
+<h3>Step 4 — Select the EPON VLAN handling</h3><p>The latest document lists access/PVID mode for one VLAN per EPON port. This is one documented option; do not combine it with the alternative trunk example below without confirming the actual OLT/ONU tagging design.</p><pre class="config-command"><code>interface epon 0/1
+ switchport mode access
+ switchport pvid 10
+ no shutdown
+exit
+interface epon 0/2
+ switchport mode access
+ switchport pvid 20
+ no shutdown
+exit</code></pre>
+<p><strong>Alternative from the earlier updated-IP document:</strong> Use a trunk mode appropriate for the ONU VLAN tagging design only if supported and verified. This replaces, rather than follows, the access-mode example above.</p>
+<pre class="config-command"><code>interface epon 0/1
+ switchport mode trunk
+ switchport trunk vlan-allowed 10
+ no shutdown
+exit
+interface epon 0/2
+ switchport mode trunk
+ switchport trunk vlan-allowed 20
+ no shutdown
+exit</code></pre>
+<h3>Step 5 — Register the ONUs</h3><p>Use the actual registered ONU MAC addresses, not the placeholders. Confirm the ONU sequence numbers assigned by the OLT. The latest document contains two example bindings; the earlier version documents four clients.</p><pre class="config-command"><code>interface epon 0/1
+ epon bind-onu mac &lt;ONU_1_MAC&gt;
+ epon bind-onu mac &lt;ONU_2_MAC&gt;
+exit
+interface epon 0/2
+ epon bind-onu mac &lt;ONU_3_MAC&gt;
+ epon bind-onu mac &lt;ONU_4_MAC&gt;
+exit</code></pre>
+<h3>Step 6 — Set ONU LAN VLAN tagging</h3><p>The earlier four-ONU document shows all four LAN-port tag commands. Apply only when this is the correct matching mode for your service and actual ONU interface IDs.</p><pre class="config-command"><code>interface epon 0/1:1
+ epon onu port 1 ctc vlan mode tag 10
+exit
+interface epon 0/1:2
+ epon onu port 1 ctc vlan mode tag 10
+exit
+interface epon 0/2:1
+ epon onu port 1 ctc vlan mode tag 20
+exit
+interface epon 0/2:2
+ epon onu port 1 ctc vlan mode tag 20
+exit</code></pre>
+<h3>Step 7 — Save the OLT configuration</h3><pre class="config-command"><code>end
+write all</code></pre></div>
+<div class="config-group" id="subscriber"><h2>Subscriber connection</h2><ol><li>PC1 and PC2 dial with their IT accounts in VLAN 10; PC3 and PC4 dial with their HR accounts in VLAN 20.</li><li>Use the matching account and unique password configured on both routers. On Windows create a broadband PPPoE connection and dial from the subscriber Ethernet path.</li><li>Confirm assigned PPP address and internet connectivity before starting the separate failover test.</li></ol></div><h2 id="verification">Verification commands</h2>
 <h3>MikroTik RouterOS</h3><pre><code>/interface vrrp print
 /interface pppoe-server server print
 /ppp active print

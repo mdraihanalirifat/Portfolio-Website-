@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preload" as="image" href="../../icon.svg"><link rel="stylesheet" href="../../style.css" data-precedence="next"><title>PPPoE over an EPON access network</title><meta name="description" content="I brought a subscriber online through a BDCOM P3310 and a MikroTik PPPoE server, with separate VLANs for management and customer traffic."><link rel="canonical" href="https://mdraihanalirifat.github.io/Portfolio-Website-/labs/epon-pppoe/"><meta property="og:title" content="PPPoE over an EPON access network"><meta property="og:description" content="I brought a subscriber online through a BDCOM P3310 and a MikroTik PPPoE server, with separate VLANs for management and customer traffic."><meta property="og:type" content="article"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="PPPoE over an EPON access network"><meta name="twitter:description" content="I brought a subscriber online through a BDCOM P3310 and a MikroTik PPPoE server, with separate VLANs for management and customer traffic."><link rel="icon" href="../../icon.svg"><script src="../../site.js" defer></script></head><body><div hidden=""></div><a href="#main" class="skip">Skip to content</a><header><div class="wrap bar"><a class="brand" href="../../"><img width="34" height="34" src="../../icon.svg" alt="">Raihan</a><nav id="nav" class=""><a href="../../#labs">Labs</a><a href="../../blog/">Blog</a><a href="../../#experience">Experience</a><a href="../../#skills">Skills</a><a href="../../#about">About</a><a href="../../#contact">Contact</a></nav><button class="theme" aria-label="Switch light or dark theme" title="Switch theme"><svg width="22" height="22" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"></circle><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"></path></svg></button><button class="menu" aria-controls="nav" aria-expanded="false">Menu</button></div></header><main id="main" class="wrap narrow"><a href="../../#labs">All case studies</a><h1>PPPoE over an EPON access network</h1><p>I brought a subscriber online through a BDCOM P3310 and a MikroTik PPPoE server, with separate VLANs for management and customer traffic.</p><div class="tags"><span>Fiber access</span><span>BDCOM P3310</span><span>RouterOS</span></div><section class="prose"><figure class="labFigure"><a href="../../lab-photos/p3310.webp"><img width="850" height="638" src="../../lab-photos/p3310.webp" alt="The BDCOM OLT sits between the fiber patch panel and the MikroTik RB3011."></a><figcaption><small>Lab photo</small>The BDCOM OLT sits between the fiber patch panel and the MikroTik RB3011.</figcaption></figure>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preload" as="image" href="../../icon.svg"><link rel="stylesheet" href="../../style.css" data-precedence="next"><title>PPPoE over an EPON access network</title><meta name="description" content="I brought a subscriber online through a BDCOM P3310 and a MikroTik PPPoE server, with separate VLANs for management and customer traffic."><link rel="canonical" href="https://mdraihanalirifat.github.io/Portfolio-Website-/labs/epon-pppoe/"><meta property="og:title" content="PPPoE over an EPON access network"><meta property="og:description" content="I brought a subscriber online through a BDCOM P3310 and a MikroTik PPPoE server, with separate VLANs for management and customer traffic."><meta property="og:type" content="article"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="PPPoE over an EPON access network"><meta name="twitter:description" content="I brought a subscriber online through a BDCOM P3310 and a MikroTik PPPoE server, with separate VLANs for management and customer traffic."><link rel="icon" href="../../icon.svg"><script src="../../site.js" defer></script><style>.config-command{border:1px solid var(--line);border-radius:8px;white-space:pre;overflow-x:auto;margin:.5rem 0 1.25rem;font-size:.88rem;line-height:1.65}.config-command code{white-space:pre}.config-note{padding:.75rem 1rem;border-left:3px solid var(--accent);background:var(--card);margin:1rem 0}.config-group{scroll-margin-top:100px}.config-group h3{margin-top:1.35rem}.config-nav{display:flex;flex-wrap:wrap;gap:.5rem 1rem;margin:.75rem 0 1.5rem;padding:0;list-style:none}.config-nav li{margin:0}</style></head><body><div hidden=""></div><a href="#main" class="skip">Skip to content</a><header><div class="wrap bar"><a class="brand" href="../../"><img width="34" height="34" src="../../icon.svg" alt="">Raihan</a><nav id="nav" class=""><a href="../../#labs">Labs</a><a href="../../blog/">Blog</a><a href="../../#experience">Experience</a><a href="../../#skills">Skills</a><a href="../../#about">About</a><a href="../../#contact">Contact</a></nav><button class="theme" aria-label="Switch light or dark theme" title="Switch theme"><svg width="22" height="22" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"></circle><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"></path></svg></button><button class="menu" aria-controls="nav" aria-expanded="false">Menu</button></div></header><main id="main" class="wrap narrow"><a href="../../#labs">All case studies</a><h1>PPPoE over an EPON access network</h1><p>I brought a subscriber online through a BDCOM P3310 and a MikroTik PPPoE server, with separate VLANs for management and customer traffic.</p><div class="tags"><span>Fiber access</span><span>BDCOM P3310</span><span>RouterOS</span></div><section class="prose"><figure class="labFigure"><a href="../../lab-photos/p3310.webp"><img width="850" height="638" src="../../lab-photos/p3310.webp" alt="The BDCOM OLT sits between the fiber patch panel and the MikroTik RB3011."></a><figcaption><small>Lab photo</small>The BDCOM OLT sits between the fiber patch panel and the MikroTik RB3011.</figcaption></figure>
 <h2>Lab objective and topology</h2>
 <p>I documented a small ISP-style access network where a MikroTik router acts as both an upstream PPPoE client and a separate customer PPPoE server. The BDCOM P3310 OLT and bridged EPON ONU forward the subscriber's Ethernet frames; the passive splitter distributes the optical signal without requiring configuration.</p>
 <pre><code>Local ISP (upstream PPPoE)
@@ -23,45 +23,60 @@ Customer router WAN / PC (PPPoE client)</code></pre>
 <li><strong>GOLD-20M profile:</strong> 20 Mbps upload and download rate limit; DNS <code>1.1.1.1</code> and <code>8.8.8.8</code>.</li></ul>
 <h2>Physical connection and configuration workflow</h2>
 <ol><li>Manage the MikroTik through WinBox and the P3310 through its console.</li><li>Connect MikroTik ether2 to OLT GigaEthernet0/1 and verify the Ethernet link.</li><li>Connect EPON0/2 to the common input of a 1:16 splitter, then one splitter output to a compatible EPON ONU. Check connector polish and optical power budget; never look into an optical port or fiber.</li><li>Connect ONU LAN1 to the customer router's WAN interface, keeping the ONU in bridge mode.</li><li>Create VLANs 1001 and 1002 on both devices, assign the VLAN 1001 management addresses, and configure the OLT uplink to carry both VLANs.</li><li>Create the PPP pool, customer profile, subscriber service and a separate test account on the MikroTik.</li></ol>
-<h2>MikroTik RouterOS configuration</h2>
-<p>Sanitized lab example for a fresh subscriber service. The upstream PPPoE client, default route, firewall and any required source NAT must already be configured separately. Replace the placeholder with a unique test password.</p>
-<pre><code>/interface vlan
+<h2 id="configuration">Step-by-step lab configuration</h2>
+<div class="config-note"><strong>Source:</strong> EPON_OLT_Configuration.docx (21 December 2026). The document's inconsistent VLAN interface names and the management SVI number have been aligned with VLANs 1001 and 1002. The PPPoE server uses an <code>add</code> example for a fresh server rather than the incomplete <code>set</code> line in the notes. Credentials are sanitized. Review the firmware and the existing configuration before applying.</div>
+<ul class="config-nav"><li><a href="#mikrotik">MikroTik RouterOS</a></li><li><a href="#olt">BDCOM P3310 OLT</a></li><li><a href="#customer">Customer router / PC</a></li><li><a href="#verification">Verification</a></li></ul>
+<div class="config-group" id="mikrotik"><h2>MikroTik RouterOS configuration</h2>
+<h3>Step 1 — Confirm upstream PPPoE and internet access</h3><p>The document explains the upstream PPPoE client but does not provide its CLI. For completeness, the following is a supplemental example for a fresh WAN connection, not a command block from the document. Skip this if the upstream client and NAT are already configured.</p><pre class="config-command"><code>/interface pppoe-client
+add name=ISP-PPPoE interface=ether1 user="ISP_USERNAME" password="ISP_PASSWORD" add-default-route=yes use-peer-dns=yes disabled=no
+/ip firewall nat
+add chain=srcnat out-interface=ISP-PPPoE action=masquerade</code></pre>
+<h3>Step 2 — Create management and subscriber VLANs</h3><pre class="config-command"><code>/interface vlan
 add name=v1001 interface=ether2 vlan-id=1001
-add name=v1002-pppoe interface=ether2 vlan-id=1002
-/ip address
-add address=172.16.0.1/24 interface=v1001
-/ip pool
-add name=pool-gold ranges=10.50.0.2-10.50.0.200
-/ppp profile
-add name=GOLD-20M local-address=10.50.0.1 remote-address=pool-gold dns-server=1.1.1.1,8.8.8.8 rate-limit=20M/20M
-/interface pppoe-server server
-add service-name=PPPoE-Server interface=v1002-pppoe default-profile=GOLD-20M one-session-per-host=yes disabled=no
-/ppp secret
+add name=v1002-pppoe interface=ether2 vlan-id=1002</code></pre>
+<h3>Step 3 — Set management IP address</h3><p>Leave the subscriber VLAN without an IP address or DHCP server; PPP assigns addresses to individual sessions.</p><pre class="config-command"><code>/ip address
+add address=172.16.0.1/24 interface=v1001</code></pre>
+<h3>Step 4 — Create the subscriber IP pool</h3><pre class="config-command"><code>/ip pool
+add name=pool-gold ranges=10.50.0.2-10.50.0.200</code></pre>
+<h3>Step 5 — Create GOLD-20M PPP profile</h3><pre class="config-command"><code>/ppp profile
+add name=GOLD-20M local-address=10.50.0.1 remote-address=pool-gold dns-server=1.1.1.1,8.8.8.8 rate-limit=20M/20M</code></pre>
+<h3>Step 6 — Create the PPPoE server</h3><pre class="config-command"><code>/interface pppoe-server server
+add service-name=PPPoE-Server interface=v1002-pppoe default-profile=GOLD-20M one-session-per-host=yes disabled=no</code></pre>
+<h3>Step 7 — Create a subscriber account</h3><p>Choose a unique password and replace the placeholder before configuring the customer.</p><pre class="config-command"><code>/ppp secret
 add name=lab-subscriber password="REPLACE_WITH_UNIQUE_PASSWORD" service=pppoe profile=GOLD-20M</code></pre>
-<h2>BDCOM P3310 OLT configuration</h2>
-<p>Illustrative CLI based on my lab notes. Check the exact commands supported by the installed firmware and existing ONU service configuration before applying changes.</p>
-<pre><code>config
+</div><div class="config-group" id="olt"><h2>BDCOM P3310 OLT configuration</h2><p>Illustrative CLI from the lab notes. Check available commands on the installed firmware and existing ONU service configuration before applying changes.</p>
+<h3>Step 1 — Enter configuration mode and create VLANs</h3><pre class="config-command"><code>config
 vlan 1001,1002
-exit
-interface vlan 1001
+exit</code></pre>
+<h3>Step 2 — Configure management VLAN 1001</h3><pre class="config-command"><code>interface vlan 1001
  ip address 172.16.0.2 255.255.255.0
  no shutdown
-exit
-interface GigaEthernet0/1
+exit</code></pre>
+<h3>Step 3 — Configure the uplink trunk to MikroTik</h3><pre class="config-command"><code>interface GigaEthernet0/1
  switchport mode trunk
  switchport trunk vlan-allowed 1001,1002
  no shutdown
-exit
-interface EPON0/2
+exit</code></pre>
+<h3>Step 4 — Configure EPON 0/2 for the subscriber VLAN</h3><pre class="config-command"><code>interface EPON0/2
  switchport mode access
  switchport pvid 1002
  no shutdown
-exit
-ip default-gateway 172.16.0.1
-end
-show vlan
+exit</code></pre>
+<h3>Step 5 — Configure the management default gateway</h3><pre class="config-command"><code>ip default-gateway 172.16.0.1
+end</code></pre>
+<h3>Step 6 — Verify the OLT configuration</h3><pre class="config-command"><code>show vlan
 show running-config</code></pre>
-<p>Management VLAN 1001 remains separate from subscriber VLAN 1002. ONU registration and the ONU Ethernet port's VLAN handling must match the configured service; verify this on the actual OLT rather than assuming the PON port configuration is sufficient for every firmware.</p>
+<p>Management VLAN 1001 remains separate from subscriber VLAN 1002. ONU registration and ONU Ethernet-port VLAN handling must match the service. The supplied single-router document does not include an exact ONU binding or VLAN-tagging CLI; confirm the correct commands on the installed firmware rather than treating unverified commands as part of this lab.</p></div>
+<div class="config-group" id="customer"><h2>Configure the customer connection</h2><ol><li>Connect the bridged ONU LAN1 to the customer router WAN or a Windows PC.</li><li>Create a PPPoE connection with the subscriber account configured above, then dial.</li><li>Confirm the assigned address from the pool and internet reachability.</li></ol><p>For a MikroTik customer router, the following is an optional example, not supplied CLI from the document. On a different device use its PPPoE WAN setup.</p><pre class="config-command"><code>/interface pppoe-client
+add name=Subscriber-PPPoE interface=ether1 user=lab-subscriber password="REPLACE_WITH_UNIQUE_PASSWORD" add-default-route=yes use-peer-dns=yes disabled=no</code></pre></div>
+<h2 id="verification">Verification commands</h2><p>Supplemental checks on the service router:</p><pre class="config-command"><code>/interface vlan print
+/ip address print
+/interface pppoe-client print
+/interface pppoe-server server print
+/ppp profile print
+/ppp active print
+/ip route print
+/ping 172.16.0.2</code></pre>
 <h2>Verification and troubleshooting</h2>
 <ol><li>Check the OLT uplink link status, ONU registration and optical levels.</li><li>Ping the OLT management address from the MikroTik to validate VLAN 1001.</li><li>Use <code>show vlan</code> to check VLAN 1002 membership and confirm that PPPoE discovery can reach the server.</li><li>Dial from a customer router or directly from a PC. Use <code>/ppp active print</code> to confirm authentication and address allocation.</li><li>Check the assigned profile, upload/download limit, upstream route, DNS and internet connectivity. If the connection fails, isolate optical, VLAN, discovery, authentication and routing issues in that order.</li></ol>
 <h2>Skills demonstrated</h2>
