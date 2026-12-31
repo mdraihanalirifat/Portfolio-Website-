@@ -1,8 +1,131 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preload" as="image" href="../../icon.svg"><link rel="stylesheet" href="../../style.css" data-precedence="next"><title>Network exam labs and RouterOS backup automation</title><link rel="canonical" href="https://mdraihanalirifat.github.io/Portfolio-Website-/labs/network-operations/"><link rel="icon" href="../../icon.svg"><script src="../../site.js" defer></script></head><body><div hidden=""></div><a href="#main" class="skip">Skip to content</a><header><div class="wrap bar"><a class="brand" href="../../"><img width="34" height="34" src="../../icon.svg" alt="">Raihan</a><nav id="nav" class=""><a href="../../#labs">Labs</a><a href="../../blog/">Blog</a><a href="../../#experience">Experience</a><a href="../../#skills">Skills</a><a href="../../#about">About</a><a href="../../#contact">Contact</a></nav><button class="theme" aria-label="Switch light or dark theme" title="Switch theme"><svg width="22" height="22" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"></circle><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"></path></svg></button><button class="menu" aria-controls="nav" aria-expanded="false">Menu</button></div></header><main id="main" class="wrap narrow"><a href="../../#labs">All case studies</a><h1>Network exam labs and RouterOS backup automation</h1><p class="lead">My lab work includes a six-client GNS3 network, two Cisco Packet Tracer exam projects and a guide to scheduling MikroTik configuration backups.</p>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preload" as="image" href="../../icon.svg"><link rel="stylesheet" href="../../style.css" data-precedence="next"><title>Network exam labs and RouterOS backup automation</title><link rel="canonical" href="https://mdraihanalirifat.github.io/Portfolio-Website-/labs/network-operations/"><link rel="icon" href="../../icon.svg"><script src="../../site.js" defer></script><style>.config-command{border:1px solid var(--line);border-radius:8px;white-space:pre;overflow-x:auto;margin:.5rem 0 1.25rem;font-size:.88rem;line-height:1.65}.config-command code{white-space:pre}.config-note{padding:.75rem 1rem;border-left:3px solid var(--accent);background:var(--card);margin:1rem 0}.configuration-walkthrough h3{margin-top:1.35rem}.configuration-walkthrough{scroll-margin-top:100px}.configuration-walkthrough h2{scroll-margin-top:100px}</style></head><body><div hidden=""></div><a href="#main" class="skip">Skip to content</a><header><div class="wrap bar"><a class="brand" href="../../"><img width="34" height="34" src="../../icon.svg" alt="">Raihan</a><nav id="nav" class=""><a href="../../#labs">Labs</a><a href="../../blog/">Blog</a><a href="../../#experience">Experience</a><a href="../../#skills">Skills</a><a href="../../#about">About</a><a href="../../#contact">Contact</a></nav><button class="theme" aria-label="Switch light or dark theme" title="Switch theme"><svg width="22" height="22" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"></circle><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"></path></svg></button><button class="menu" aria-controls="nav" aria-expanded="false">Menu</button></div></header><main id="main" class="wrap narrow"><a href="../../#labs">All case studies</a><h1>Network exam labs and RouterOS backup automation</h1><p class="lead">My lab work includes a six-client GNS3 network, two Cisco Packet Tracer exam projects and a guide to scheduling MikroTik configuration backups.</p>
 <section id="gns3" class="prose"><h2>GNS3 · DHCP and remote management</h2><p>I connected three emulated Cisco routers, three Ethernet switches, six VPCS clients and a NAT node in GNS3 2.2.61. Each switch serves two clients. The router names identify the roles used in the exercise.</p><pre tabindex="0" style="overflow-x:auto"><code>NAT1 ─ DHCP-Server ─ Telnet-Server ─ SSH-Server
             │              │              │
          Switch1        Switch2        Switch3
          PC1, PC2       PC3, PC4       PC5, PC6</code></pre><h3>How to check the lab</h3><ol><li>On each router, run <code>show ip interface brief</code> to identify the LAN and transit interfaces. Check forward and return routes with <code>show ip route</code>.</li><li>On a VPCS client in each LAN, run <code>ip dhcp</code>, then <code>show ip</code>. Compare the assigned subnet and gateway with the intended LAN. On the DHCP router, inspect <code>show ip dhcp pool</code> and <code>show ip dhcp binding</code>.</li><li>If local clients get leases and remote clients do not, inspect the remote LAN interface for the DHCP relay address and verify reachability to the DHCP router.</li><li>Test gateway reachability from the client. On the SSH router, inspect <code>show ip ssh</code>. From an SSH-capable client, test a login using the lab account. The Telnet node is for comparison in the isolated lab.</li></ol><p>The supplied topology records all 12 links. Lease tables, router startup configurations and successful login transcripts were unavailable.</p></section>
-<section id="packet-tracer" class="prose"><h2>Cisco Packet Tracer exam projects</h2><h3>Networking exam lab</h3><p>Project file: <code>Exam_Networking-Lab_1-12-2026.pkt</code>.</p><h3>Networking mini-lab</h3><p>Project file: <code>Exam_mini-lab13-12-2026.pkt</code>.</p><p>Both exercises are saved as native Packet Tracer projects. Their device inventories, configurations and simulation results still need verification in Packet Tracer.</p></section>
-<section id="backup" class="prose"><h2>MikroTik · Daily backup by email</h2><p>I documented a RouterOS workflow that sends two files at 10:00 PM router-local time: a password-encrypted binary backup for recovery and a readable configuration export for review.</p><ol><li><strong>Check the clock.</strong> Run <code>/system clock print</code> and verify the time zone before setting the schedule.</li><li><strong>Test email delivery.</strong> Configure the SMTP server and authenticated sender privately in WinBox. Send a test message to the backup mailbox before adding attachments.</li><li><strong>Create the script.</strong> Under System → Scripts, create <code>daily-email-backup</code>. Save an encrypted <code>.backup</code> using a private backup password, create the <code>.rsc</code> with <code>/export file=daily-router-export</code>, then attach both files to one email.</li><li><strong>Test manually.</strong> Run <code>/system script run daily-email-backup</code>. Check Files for both outputs and the receiving mailbox for both attachments. Keep the backup, export and credentials private.</li><li><strong>Schedule the job.</strong> Under System → Scheduler, enter <code>22:00:00</code> for Start Time, <code>1d</code> for Interval and <code>daily-email-backup</code> for On Event. Give the scheduler the permissions the script requires.</li><li><strong>Verify the scheduled run.</strong> After 10 PM, inspect the scheduler run count, script log and mailbox timestamp. A run count alone does not establish delivery.</li></ol><p>The guide documents setup and testing. A scheduled delivery receipt and restore-test result were unavailable.</p></section><a class="btn" href="../../#labs">Back to projects</a></main></body></html>
+<section id="packet-tracer" class="prose"><div class="configuration-walkthrough"><h2 id="gns3-config">Step-by-step GNS3 configuration example</h2><p class="config-note"><strong>Evidence boundary:</strong> the GNS3 project records the three-router, three-switch, six-client topology but does not contain the router startup configurations. This is a supplemental example addressing plan for the same topology in an isolated network. Match each interface to the topology using <code>show ip interface brief</code>. The two Packet Tracer exam projects still need opening in Packet Tracer; no commands are invented for their unknown device inventories.</p>
+<h3>Step 1 — Assign example LAN and transit networks</h3><p>Use three /24 client LANs and two /30 inter-router networks; substitute interface names for the actual image.</p><pre class="config-command"><code>DHCP-Server LAN 192.168.10.1/24
+Telnet-Server LAN 192.168.20.1/24
+SSH-Server LAN 192.168.30.1/24
+DHCP-Server ↔ Telnet-Server: 10.0.12.1/30 ↔ 10.0.12.2/30
+Telnet-Server ↔ SSH-Server: 10.0.23.1/30 ↔ 10.0.23.2/30</code></pre>
+<h3>Step 2 — Configure the central DHCP router</h3><p>Example interfaces assume Fa0/0 to LAN and Fa0/1 to the next router. Configure all three DHCP pools and OSPF for the internal routes.</p><pre class="config-command"><code>enable
+configure terminal
+hostname DHCP-Server
+interface Fa0/0
+ ip address 192.168.10.1 255.255.255.0
+ no shutdown
+ exit
+interface Fa0/1
+ ip address 10.0.12.1 255.255.255.252
+ no shutdown
+ exit
+ip dhcp excluded-address 192.168.10.1 192.168.10.10
+ip dhcp excluded-address 192.168.20.1 192.168.20.10
+ip dhcp excluded-address 192.168.30.1 192.168.30.10
+ip dhcp pool LAN10
+ network 192.168.10.0 255.255.255.0
+ default-router 192.168.10.1
+ exit
+ip dhcp pool LAN20
+ network 192.168.20.0 255.255.255.0
+ default-router 192.168.20.1
+ exit
+ip dhcp pool LAN30
+ network 192.168.30.0 255.255.255.0
+ default-router 192.168.30.1
+ exit
+router ospf 1
+ network 192.168.10.0 0.0.0.255 area 0
+ network 10.0.12.0 0.0.0.3 area 0
+ exit
+end
+copy running-config startup-config</code></pre>
+<h3>Step 3 — Configure the intermediate router with DHCP relay</h3><p>This example requires three routed interfaces; Fa1/0 is illustrative. Keep Telnet as an isolated topology label rather than enable plaintext management.</p><pre class="config-command"><code>enable
+configure terminal
+hostname Telnet-Server
+interface Fa0/0
+ ip address 192.168.20.1 255.255.255.0
+ ip helper-address 192.168.10.1
+ no shutdown
+ exit
+interface Fa0/1
+ ip address 10.0.12.2 255.255.255.252
+ no shutdown
+ exit
+interface Fa1/0
+ ip address 10.0.23.1 255.255.255.252
+ no shutdown
+ exit
+router ospf 1
+ network 192.168.20.0 0.0.0.255 area 0
+ network 10.0.12.0 0.0.0.3 area 0
+ network 10.0.23.0 0.0.0.3 area 0
+ exit
+end
+copy running-config startup-config</code></pre>
+<h3>Step 4 — Configure SSH router and DHCP relay</h3><p>Replace the example login secret and restrict SSH to trusted lab clients. Use supported key generation syntax.</p><pre class="config-command"><code>enable
+configure terminal
+hostname SSH-Server
+interface Fa0/0
+ ip address 192.168.30.1 255.255.255.0
+ ip helper-address 192.168.10.1
+ no shutdown
+ exit
+interface Fa0/1
+ ip address 10.0.23.2 255.255.255.252
+ no shutdown
+ exit
+router ospf 1
+ network 192.168.30.0 0.0.0.255 area 0
+ network 10.0.23.0 0.0.0.3 area 0
+ exit
+ip domain-name lab.example
+username lab-admin privilege 15 secret REPLACE_WITH_UNIQUE_SECRET
+crypto key generate rsa modulus 2048
+ip ssh version 2
+access-list 10 permit 192.168.30.0 0.0.0.255
+line vty 0 4
+ login local
+ transport input ssh
+ access-class 10 in
+ exit
+end
+show ip ssh
+copy running-config startup-config</code></pre>
+<h3>Step 5 — Verify DHCP and routing</h3><p>Run the VPCS commands on each client; use the show commands on the corresponding Cisco routers.</p><pre class="config-command"><code>ip dhcp
+show ip
+ping 192.168.10.1</code></pre><pre class="config-command"><code>show ip interface brief
+show ip ospf neighbor
+show ip route
+show ip dhcp pool
+show ip dhcp binding</code></pre>
+<p>Test the local gateway for each LAN and then remote LANs. The NAT node may be configured separately depending on the selected router image and actual uplink interface; the internal DHCP/SSH example intentionally does not claim tested internet access.</p></div><h2>Cisco Packet Tracer exam projects</h2><h3>Networking exam lab</h3><p>Project file: <code>Exam_Networking-Lab_1-12-2026.pkt</code>.</p><h3>Networking mini-lab</h3><p>Project file: <code>Exam_mini-lab13-12-2026.pkt</code>.</p><p>Both exercises are saved as native Packet Tracer projects. Their device inventories, configurations and simulation results still need verification in Packet Tracer.</p></section>
+<section id="backup" class="prose"><h2>MikroTik · Daily backup by email</h2><p>I documented a RouterOS workflow that sends two files at 10:00 PM router-local time: a password-encrypted binary backup for recovery and a readable configuration export for review.</p><ol><li><strong>Check the clock.</strong> Run <code>/system clock print</code> and verify the time zone before setting the schedule.</li><li><strong>Test email delivery.</strong> Configure the SMTP server and authenticated sender privately in WinBox. Send a test message to the backup mailbox before adding attachments.</li><li><strong>Create the script.</strong> Under System → Scripts, create <code>daily-email-backup</code>. Save an encrypted <code>.backup</code> using a private backup password, create the <code>.rsc</code> with <code>/export file=daily-router-export</code>, then attach both files to one email.</li><li><strong>Test manually.</strong> Run <code>/system script run daily-email-backup</code>. Check Files for both outputs and the receiving mailbox for both attachments. Keep the backup, export and credentials private.</li><li><strong>Schedule the job.</strong> Under System → Scheduler, enter <code>22:00:00</code> for Start Time, <code>1d</code> for Interval and <code>daily-email-backup</code> for On Event. Give the scheduler the permissions the script requires.</li><li><strong>Verify the scheduled run.</strong> After 10 PM, inspect the scheduler run count, script log and mailbox timestamp. A run count alone does not establish delivery.</li></ol><p>The guide documents setup and testing. A scheduled delivery receipt and restore-test result were unavailable.</p><div class="configuration-walkthrough"><h2 id="backup-config">Step-by-step daily MikroTik backup by email</h2><p class="config-note"><strong>Source:</strong> MikroTik_Daily_Email_Backup_Guide(2).docx. RouterOS v7 example. Mail server addresses, passwords and backup recipient are placeholders; keep the real credentials and encrypted backups private. Verify the backup can be restored in an isolated test and never publish real backups or exports.</p>
+<h3>Step 1 — Set and validate the clock</h3><p>The daily schedule runs according to the router's local time. Adjust timezone and NTP only if needed.</p><pre class="config-command"><code>/system clock print
+/system clock set time-zone-autodetect=no time-zone-name=Asia/Dhaka
+/system ntp client set enabled=yes
+/system ntp client servers add address=time.google.com
+/system clock print
+/system ntp client print</code></pre>
+<h3>Step 2 — Configure SMTP and test delivery</h3><p>The source document uses a Gmail app-password example; check your actual provider's requirements and use certificate verification. Replace sample addresses and secret privately.</p><pre class="config-command"><code>/tool e-mail set server=smtp.gmail.com port=587 tls=starttls certificate-verification=yes from="SENDER@example.com" user="SENDER@example.com" password="REPLACE_WITH_APP_PASSWORD"
+/tool e-mail send to="RECIPIENT@example.com" subject="MikroTik email test" body="This is a test email from the router."
+/tool e-mail print</code></pre>
+<h3>Step 3 — Create the backup script</h3><p>The script creates a password-encrypted binary backup and a readable configuration export. Fixed names are reused, not retained as an archive. Use a dedicated trusted mailbox.</p><pre class="config-command"><code>/system script add name=daily-email-backup policy=ftp,read,write,test,sensitive source={
+    :local routerName [/system identity get name]
+    :local backupDate [/system clock get date]
+    :local backupTime [/system clock get time]
+    /system backup save name=daily-router-backup password="REPLACE_WITH_BACKUP_PASSWORD"
+    /export file=daily-router-export
+    /tool e-mail send to="RECIPIENT@example.com" subject=($routerName . " backup " . $backupDate . " " . $backupTime) body="Encrypted backup and readable configuration export attached." file=daily-router-backup.backup,daily-router-export.rsc
+}</code></pre>
+<h3>Step 4 — Run a manual test</h3><p>Confirm both attachments arrive before scheduling.</p><pre class="config-command"><code>/system script run daily-email-backup
+/file print
+/tool e-mail print</code></pre>
+<h3>Step 5 — Schedule the daily job for 10 PM</h3><pre class="config-command"><code>/system scheduler add name=daily-email-backup start-time=22:00:00 interval=1d on-event=daily-email-backup policy=ftp,read,write,test,sensitive
+/system scheduler print detail where name="daily-email-backup"</code></pre>
+<h3>Step 6 — Verify actual delivery and troubleshoot</h3><p>Confirm mailbox timestamp, attachments and log after the scheduled run. The original notes do not retain a scheduled-delivery receipt or restore result.</p><pre class="config-command"><code>/system scheduler print detail where name="daily-email-backup"
+/log print where topics~"script"
+/tool e-mail print
+/file print</code></pre></div></section><a class="btn" href="../../#labs">Back to projects</a></main></body></html>

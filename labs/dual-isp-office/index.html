@@ -1,10 +1,317 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preload" as="image" href="../../icon.svg"><link rel="stylesheet" href="../../style.css" data-precedence="next"><title>Dual-ISP routing for an office network</title><meta name="description" content="I designed two internet paths for HR, the NOC and servers. The lab combines Cisco routing with separate MikroTik DHCP pools for each department."><link rel="canonical" href="https://mdraihanalirifat.github.io/Portfolio-Website-/labs/dual-isp-office/"><meta property="og:title" content="Dual-ISP routing for an office network"><meta property="og:description" content="I designed two internet paths for HR, the NOC and servers. The lab combines Cisco routing with separate MikroTik DHCP pools for each department."><meta property="og:type" content="article"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Dual-ISP routing for an office network"><meta name="twitter:description" content="I designed two internet paths for HR, the NOC and servers. The lab combines Cisco routing with separate MikroTik DHCP pools for each department."><link rel="icon" href="../../icon.svg"><script src="../../site.js" defer></script><style>.dual-evidence-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1rem 0 1.5rem;align-items:start}.dual-evidence-photo{margin:0;min-width:0;overflow:hidden;border:1px solid currentColor;border-radius:12px;padding:0}.dual-evidence-photo a{display:block}.dual-evidence-photo img{display:block;width:100%;height:clamp(190px,29vw,300px);object-fit:contain;background:#191e24}.dual-evidence-photo figcaption{padding:.8rem;font-size:.92rem;line-height:1.5}.dual-evidence-grid .dual-evidence-photo:hover img{opacity:.95}.dual-evidence-more summary{cursor:pointer;margin:.75rem 0}@media(max-width:580px){.dual-evidence-grid{grid-template-columns:1fr}.dual-evidence-photo img{height:auto;max-height:360px}}</style></head><body><div hidden=""></div><a href="#main" class="skip">Skip to content</a><header><div class="wrap bar"><a class="brand" href="../../"><img width="34" height="34" src="../../icon.svg" alt="">Raihan</a><nav id="nav" class=""><a href="../../#labs">Labs</a><a href="../../blog/">Blog</a><a href="../../#experience">Experience</a><a href="../../#skills">Skills</a><a href="../../#about">About</a><a href="../../#contact">Contact</a></nav><button class="theme" aria-label="Switch light or dark theme" title="Switch theme"><svg width="22" height="22" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"></circle><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"></path></svg></button><button class="menu" aria-controls="nav" aria-expanded="false">Menu</button></div></header><main id="main" class="wrap narrow"><a href="../../#labs">All case studies</a><h1>Dual-ISP routing for an office network</h1><p>I designed two internet paths for HR, the NOC and servers. The lab combines Cisco routing with separate MikroTik DHCP pools for each department.</p><div class="tags"><span>Cisco routing</span><span>OSPF</span><span>IP SLA</span><span>MikroTik</span></div><section class="prose"><figure class="labFigure"><a href="../../lab-photos/office-paths.webp"><img width="716" height="990" src="../../lab-photos/office-paths.webp" alt="R2 links the edge routers. Two SG300 switches connect the office network to the two ISP paths."></a><figcaption><small>Original lab topology</small>R2 links the edge routers. Two SG300 switches connect the office network to the two ISP paths.</figcaption></figure>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preload" as="image" href="../../icon.svg"><link rel="stylesheet" href="../../style.css" data-precedence="next"><title>Dual-ISP routing for an office network</title><meta name="description" content="I designed two internet paths for HR, the NOC and servers. The lab combines Cisco routing with separate MikroTik DHCP pools for each department."><link rel="canonical" href="https://mdraihanalirifat.github.io/Portfolio-Website-/labs/dual-isp-office/"><meta property="og:title" content="Dual-ISP routing for an office network"><meta property="og:description" content="I designed two internet paths for HR, the NOC and servers. The lab combines Cisco routing with separate MikroTik DHCP pools for each department."><meta property="og:type" content="article"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Dual-ISP routing for an office network"><meta name="twitter:description" content="I designed two internet paths for HR, the NOC and servers. The lab combines Cisco routing with separate MikroTik DHCP pools for each department."><link rel="icon" href="../../icon.svg"><script src="../../site.js" defer></script><style>.dual-evidence-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1rem 0 1.5rem;align-items:start}.dual-evidence-photo{margin:0;min-width:0;overflow:hidden;border:1px solid currentColor;border-radius:12px;padding:0}.dual-evidence-photo a{display:block}.dual-evidence-photo img{display:block;width:100%;height:clamp(190px,29vw,300px);object-fit:contain;background:#191e24}.dual-evidence-photo figcaption{padding:.8rem;font-size:.92rem;line-height:1.5}.dual-evidence-grid .dual-evidence-photo:hover img{opacity:.95}.dual-evidence-more summary{cursor:pointer;margin:.75rem 0}@media(max-width:580px){.dual-evidence-grid{grid-template-columns:1fr}.dual-evidence-photo img{height:auto;max-height:360px}}</style><style>.config-command{border:1px solid var(--line);border-radius:8px;white-space:pre;overflow-x:auto;margin:.5rem 0 1.25rem;font-size:.88rem;line-height:1.65}.config-command code{white-space:pre}.config-note{padding:.75rem 1rem;border-left:3px solid var(--accent);background:var(--card);margin:1rem 0}.configuration-walkthrough h3{margin-top:1.35rem}.configuration-walkthrough{scroll-margin-top:100px}.configuration-walkthrough h2{scroll-margin-top:100px}</style></head><body><div hidden=""></div><a href="#main" class="skip">Skip to content</a><header><div class="wrap bar"><a class="brand" href="../../"><img width="34" height="34" src="../../icon.svg" alt="">Raihan</a><nav id="nav" class=""><a href="../../#labs">Labs</a><a href="../../blog/">Blog</a><a href="../../#experience">Experience</a><a href="../../#skills">Skills</a><a href="../../#about">About</a><a href="../../#contact">Contact</a></nav><button class="theme" aria-label="Switch light or dark theme" title="Switch theme"><svg width="22" height="22" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"></circle><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"></path></svg></button><button class="menu" aria-controls="nav" aria-expanded="false">Menu</button></div></header><main id="main" class="wrap narrow"><a href="../../#labs">All case studies</a><h1>Dual-ISP routing for an office network</h1><p>I designed two internet paths for HR, the NOC and servers. The lab combines Cisco routing with separate MikroTik DHCP pools for each department.</p><div class="tags"><span>Cisco routing</span><span>OSPF</span><span>IP SLA</span><span>MikroTik</span></div><section class="prose"><figure class="labFigure"><a href="../../lab-photos/office-paths.webp"><img width="716" height="990" src="../../lab-photos/office-paths.webp" alt="R2 links the edge routers. Two SG300 switches connect the office network to the two ISP paths."></a><figcaption><small>Original lab topology</small>R2 links the edge routers. Two SG300 switches connect the office network to the two ISP paths.</figcaption></figure>
 <h2>Three networks behind one office router</h2>
 <p>I assigned HR to VLAN 10, the NOC to VLAN 20 and servers to VLAN 30. Each VLAN has its own /28 subnet and DHCP pool. The office MikroTik connects to both core switches through a Catalyst 2950.</p>
 <h2>Choosing a working exit</h2>
 <p>R1 and R3 connect to separate providers. R2 links them through OSPF area 0. The corrected design uses Cisco IP SLA for independent edge reachability, tracked defaults, and recursive routes on the office MikroTik to prefer the first core path while its probe responds. NAT is intended only at the two ISP routers.</p>
 <h2>A routing issue in the draft</h2>
 <p>The R1 configuration lists two default routes to the same ISP gateway. Only one follows the tracking object. If the probe fails, the untracked route can still send traffic to the failed path. In the corrected design I removed untracked and floating defaults at the ISP edges that could hide an uplink failure. Pinned probe routes, OSPF default filtering and explicit office return routes keep independent ISP reachability checks meaningful.</p>
-<h2>Real hardware lab and verification</h2><p>Photos supplied on 23 December 2026 show my physical Cisco and MikroTik lab, console configuration, cabling and connectivity testing.</p><div class="dual-evidence-grid"><figure class="dual-evidence-photo"><a href="../../lab-photos/dual-isp/hands-on-1.webp"><img src="../../lab-photos/dual-isp/hands-on-1.webp" loading="lazy" width="960" height="1280" alt="Configuring the physical Cisco and MikroTik lab."></a><figcaption>Configuring the physical Cisco and MikroTik lab.</figcaption></figure><figure class="dual-evidence-photo"><a href="../../lab-photos/dual-isp/device-stack-1.webp"><img src="../../lab-photos/dual-isp/device-stack-1.webp" loading="lazy" width="960" height="1280" alt="Cisco routers and switches connected with Ethernet and console cabling."></a><figcaption>Cisco routers and switches connected with Ethernet and console cabling.</figcaption></figure><figure class="dual-evidence-photo"><a href="../../lab-photos/dual-isp/workstation-1.webp"><img src="../../lab-photos/dual-isp/workstation-1.webp" loading="lazy" width="1280" height="960" alt="Workstation and network equipment used for configuration."></a><figcaption>Workstation and network equipment used for configuration.</figcaption></figure><figure class="dual-evidence-photo"><a href="../../lab-photos/dual-isp/router-ping.webp"><img src="../../lab-photos/dual-isp/router-ping.webp" loading="lazy" width="1280" height="960" alt="Router-3 PuTTY console: 5 of 5 ping replies to 1.1.1.1, with 1/4/8 ms min/avg/max latency."></a><figcaption>Router-3 PuTTY console: 5 of 5 ping replies to 1.1.1.1, with 1/4/8 ms min/avg/max latency.</figcaption></figure><figure class="dual-evidence-photo"><a href="../../lab-photos/dual-isp/client-trace-1.webp"><img src="../../lab-photos/dual-isp/client-trace-1.webp" loading="lazy" width="1280" height="960" alt="Client traceroute reached 1.1.1.1 at hop 13."></a><figcaption>Client traceroute reached 1.1.1.1 at hop 13.</figcaption></figure></div><details class="dual-evidence-more"><summary>View four additional lab photos</summary><div class="dual-evidence-grid"><figure class="dual-evidence-photo"><a href="../../lab-photos/dual-isp/hands-on-2.webp"><img src="../../lab-photos/dual-isp/hands-on-2.webp" loading="lazy" width="960" height="1280" alt="Hands-on console work, second view."></a><figcaption>Hands-on console work, second view.</figcaption></figure><figure class="dual-evidence-photo"><a href="../../lab-photos/dual-isp/device-stack-2.webp"><img src="../../lab-photos/dual-isp/device-stack-2.webp" loading="lazy" width="960" height="1280" alt="Physical device stack and cabling, alternate view."></a><figcaption>Physical device stack and cabling, alternate view.</figcaption></figure><figure class="dual-evidence-photo"><a href="../../lab-photos/dual-isp/workstation-2.webp"><img src="../../lab-photos/dual-isp/workstation-2.webp" loading="lazy" width="1280" height="960" alt="Lab workstation, alternate view."></a><figcaption>Lab workstation, alternate view.</figcaption></figure><figure class="dual-evidence-photo"><a href="../../lab-photos/dual-isp/client-trace-2.webp"><img src="../../lab-photos/dual-isp/client-trace-2.webp" loading="lazy" width="1280" height="960" alt="Completed traceroute and repeat test in progress."></a><figcaption>Completed traceroute and repeat test in progress.</figcaption></figure></div></details><h2>Observed connectivity results</h2><ul><li>Router-3 successfully pinged 1.1.1.1: 5/5 replies (100% success), round-trip time 1/4/8 ms (min/avg/max).</li><li>A Windows client traceroute reached 1.1.1.1 at hop 13. The visible route passes through CORE2, R3 and R2 toward ISP1. Intermediate timeout responses do not prevent the destination responding.</li></ul><p><strong>Evidence status:</strong> This confirms connectivity in the photographed lab. It does not demonstrate independent ISP2 switchover, implementation of every corrected command, or measured failover recovery time.</p><h2>Failover test plan</h2>
+<div class="configuration-walkthrough"><h2 id="configuration">Step-by-step configuration by device</h2><p class="config-note"><strong>Source:</strong> Dual_ISP_Failover_With_Lab_Photos.docx (corrected December 2026 configuration). The commands below are the documented design; the corrected configuration and timed switchover have not been independently executed. Back up configurations, use console access and clean, isolated lab devices. Confirm Cisco IOS syntax, SG300 Layer-3 mode, interface names and RouterOS v7 compatibility.</p>
+<h3>Step 1 — Cable the topology and confirm interfaces</h3><p>Leave the redundant inter-core link disconnected until spanning tree is operational. Check the /30 links and the VLAN 100 shared transit before connecting the third switch link.</p><pre class="config-command"><code>ISP1-MT ether2 10.0.0.73 — R1 Fa0/0 10.0.0.74
+R1 Fa0/1 10.0.0.49 — R2 Fa0/0 10.0.0.50
+R2 Fa0/1 10.0.0.53 — R3 Fa1 10.0.0.54
+ISP2-MT ether2 10.0.0.69 — R3 Fa0 10.0.0.70
+R1 VLAN11 .57 — CORE1 VLAN11 .58
+R3 VLAN111 .61 — CORE2 VLAN111 .62
+CORE1 Gi3 — CORE2 Gi3 (VLAN100)
+CORE1 Gi4 — ACCESS Fa0/1 (VLAN100)
+CORE2 Gi4 — ACCESS Fa0/2 (VLAN100)
+ACCESS Fa0/3 — OFFICE-MT ether1 192.168.1.3</code></pre>
+<h3>Step 2 — Configure ISP1-MT</h3><p>Set WAN DHCP, the routed transit and return routes. NAT is applied at the ISP routers only.</p><pre class="config-command"><code>/system identity set name=ISP1-MT
+/ip dhcp-client
+add interface=ether1 add-default-route=yes disabled=no
+/ip address
+add address=10.0.0.73/30 interface=ether2
+/ip route
+add dst-address=10.0.0.0/26 gateway=10.0.0.74
+add dst-address=192.168.1.0/24 gateway=10.0.0.74
+/ip firewall nat
+add chain=srcnat out-interface=ether1 action=masquerade</code></pre>
+<h3>Step 3 — Configure ISP2-MT</h3><p>Repeat the independent ISP edge with its own /30 network.</p><pre class="config-command"><code>/system identity set name=ISP2-MT
+/ip dhcp-client
+add interface=ether1 add-default-route=yes disabled=no
+/ip address
+add address=10.0.0.69/30 interface=ether2
+/ip route
+add dst-address=10.0.0.0/26 gateway=10.0.0.70
+add dst-address=192.168.1.0/24 gateway=10.0.0.70
+/ip firewall nat
+add chain=srcnat out-interface=ether1 action=masquerade</code></pre>
+<h3>Step 4 — Configure R1 (Cisco 1841)</h3><p>Configure WAN and inter-router interfaces, the VLAN 11 SVI, the pinned IP SLA probe, tracked default, office return routes, OSPF filters and default advertisement.</p><pre class="config-command"><code>enable
+vlan database
+ vlan 11
+ exit
+configure terminal
+hostname R1
+interface FastEthernet0/0
+ ip address 10.0.0.74 255.255.255.252
+ no shutdown
+ exit
+interface FastEthernet0/1
+ ip address 10.0.0.49 255.255.255.252
+ no shutdown
+ exit
+interface FastEthernet0/0/0
+ switchport mode access
+ switchport access vlan 11
+ no shutdown
+ exit
+interface Vlan11
+ ip address 10.0.0.57 255.255.255.252
+ no shutdown
+ exit
+ip route 1.1.1.1 255.255.255.255 10.0.0.73
+ip sla 1
+ icmp-echo 1.1.1.1 source-interface FastEthernet0/0
+ timeout 3000
+ frequency 10
+ exit
+ip sla schedule 1 life forever start-time now
+track 1 ip sla 1 reachability
+ delay down 5 up 10
+ exit
+ip route 0.0.0.0 0.0.0.0 10.0.0.73 track 1
+ip route 192.168.1.0 255.255.255.0 10.0.0.58
+ip route 10.0.0.0 255.255.255.224 10.0.0.58
+ip route 10.0.0.32 255.255.255.240 10.0.0.58
+ip prefix-list NO-DEFAULT seq 5 deny 0.0.0.0/0
+ip prefix-list NO-DEFAULT seq 10 permit 0.0.0.0/0 le 32
+ip prefix-list OFFICE seq 5 permit 192.168.1.0/24
+ip prefix-list OFFICE seq 10 permit 10.0.0.0/27
+ip prefix-list OFFICE seq 15 permit 10.0.0.32/28
+route-map OFFICE permit 10
+ match ip address prefix-list OFFICE
+ exit
+router ospf 1
+ router-id 1.1.1.1
+ network 10.0.0.48 0.0.0.3 area 0
+ redistribute static subnets route-map OFFICE
+ distribute-list prefix NO-DEFAULT in
+ default-information originate metric 10
+end
+copy running-config startup-config</code></pre>
+<h3>Step 5 — Configure R3 (Cisco 1811)</h3><p>Configure the second independent probe, tracked default and higher-metric OSPF default.</p><pre class="config-command"><code>enable
+vlan database
+ vlan 111
+ exit
+configure terminal
+hostname R3
+interface FastEthernet0
+ ip address 10.0.0.70 255.255.255.252
+ no shutdown
+ exit
+interface FastEthernet1
+ ip address 10.0.0.54 255.255.255.252
+ no shutdown
+ exit
+interface FastEthernet2
+ switchport mode access
+ switchport access vlan 111
+ no shutdown
+ exit
+interface Vlan111
+ ip address 10.0.0.61 255.255.255.252
+ no shutdown
+ exit
+ip route 8.8.4.4 255.255.255.255 10.0.0.69
+ip sla 1
+ icmp-echo 8.8.4.4 source-interface FastEthernet0
+ timeout 3000
+ frequency 10
+ exit
+ip sla schedule 1 life forever start-time now
+track 1 ip sla 1 reachability
+ delay down 5 up 10
+ exit
+ip route 0.0.0.0 0.0.0.0 10.0.0.69 track 1
+ip route 192.168.1.0 255.255.255.0 10.0.0.62
+ip route 10.0.0.0 255.255.255.224 10.0.0.62
+ip route 10.0.0.32 255.255.255.240 10.0.0.62
+ip prefix-list NO-DEFAULT seq 5 deny 0.0.0.0/0
+ip prefix-list NO-DEFAULT seq 10 permit 0.0.0.0/0 le 32
+ip prefix-list OFFICE seq 5 permit 192.168.1.0/24
+ip prefix-list OFFICE seq 10 permit 10.0.0.0/27
+ip prefix-list OFFICE seq 15 permit 10.0.0.32/28
+route-map OFFICE permit 10
+ match ip address prefix-list OFFICE
+ exit
+router ospf 1
+ router-id 3.3.3.3
+ network 10.0.0.52 0.0.0.3 area 0
+ redistribute static subnets route-map OFFICE
+ distribute-list prefix NO-DEFAULT in
+ default-information originate metric 20
+end
+copy running-config startup-config</code></pre>
+<h3>Step 6 — Configure R2 (Cisco 1841)</h3><p>R2 forms OSPF adjacencies to both edge routers.</p><pre class="config-command"><code>enable
+configure terminal
+hostname R2
+interface FastEthernet0/0
+ ip address 10.0.0.50 255.255.255.252
+ no shutdown
+ exit
+interface FastEthernet0/1
+ ip address 10.0.0.53 255.255.255.252
+ no shutdown
+ exit
+router ospf 1
+ router-id 2.2.2.2
+ network 10.0.0.48 0.0.0.3 area 0
+ network 10.0.0.52 0.0.0.3 area 0
+end
+copy running-config startup-config</code></pre>
+<h3>Step 7 — Configure ACCESS (Catalyst 2950)</h3><p>VLAN 100 connects the office router and both cores. Do not enable PortFast on the switch-to-switch links.</p><pre class="config-command"><code>enable
+configure terminal
+hostname ACCESS
+vlan 100
+ exit
+interface range FastEthernet0/1 - 3
+ switchport mode access
+ switchport access vlan 100
+ no shutdown
+ exit
+interface Vlan100
+ ip address 192.168.1.4 255.255.255.0
+ no shutdown
+ exit
+ip default-gateway 192.168.1.3
+spanning-tree vlan 100 priority 32768
+end
+copy running-config startup-config</code></pre>
+<h3>Step 8 — Configure CORE1 (SG300-20)</h3><p>Verify Layer 3 mode using <code>show system mode</code> first. Changing system mode can reload the switch and reset its configuration. Only if required, back up and use the documented <code>set system mode router</code> command from the console. Ensure no conflicting VLAN 1 address.</p><pre class="config-command"><code>enable
+configure terminal
+hostname CORE1
+vlan database
+ vlan 11,100
+ exit
+interface gi2
+ switchport mode access
+ switchport access vlan 11
+ no shutdown
+ exit
+interface gi3
+ switchport mode access
+ switchport access vlan 100
+ no shutdown
+ exit
+interface gi4
+ switchport mode access
+ switchport access vlan 100
+ no shutdown
+ exit
+interface vlan 11
+ ip address 10.0.0.58 255.255.255.252
+ exit
+interface vlan 100
+ ip address 192.168.1.1 255.255.255.0
+ exit
+spanning-tree
+spanning-tree mode rstp
+spanning-tree priority 4096
+ip route 0.0.0.0 0.0.0.0 10.0.0.57
+ip route 10.0.0.0 255.255.255.224 192.168.1.3
+ip route 10.0.0.32 255.255.255.240 192.168.1.3
+end
+copy running-config startup-config</code></pre>
+<h3>Step 9 — Configure CORE2 (SG300-20)</h3><p>Repeat the Layer 3 mode and existing address checks for the second core. The document defines a lower STP preference than CORE1.</p><pre class="config-command"><code>enable
+configure terminal
+hostname CORE2
+vlan database
+ vlan 111,100
+ exit
+interface gi2
+ switchport mode access
+ switchport access vlan 111
+ no shutdown
+ exit
+interface gi3
+ switchport mode access
+ switchport access vlan 100
+ no shutdown
+ exit
+interface gi4
+ switchport mode access
+ switchport access vlan 100
+ no shutdown
+ exit
+interface vlan 111
+ ip address 10.0.0.62 255.255.255.252
+ exit
+interface vlan 100
+ ip address 192.168.1.2 255.255.255.0
+ exit
+spanning-tree
+spanning-tree mode rstp
+spanning-tree priority 8192
+ip route 0.0.0.0 0.0.0.0 10.0.0.61
+ip route 10.0.0.0 255.255.255.224 192.168.1.3
+ip route 10.0.0.32 255.255.255.240 192.168.1.3
+end
+copy running-config startup-config</code></pre>
+<h3>Step 10 — Configure OFFICE-MT bridge and subscriber VLANs</h3><p>Use Safe Mode and local console access. Ensure ether1 is routed and the LAN ports are available before enabling VLAN filtering.</p><pre class="config-command"><code>/system identity set name=OFFICE-MT
+/ip address
+add address=192.168.1.3/24 interface=ether1
+/interface bridge
+add name=BR vlan-filtering=no
+/interface bridge port
+add bridge=BR interface=ether2 pvid=10 ingress-filtering=yes \
+    frame-types=admit-only-untagged-and-priority-tagged
+add bridge=BR interface=ether4 pvid=20 ingress-filtering=yes \
+    frame-types=admit-only-untagged-and-priority-tagged
+add bridge=BR interface=ether3 pvid=30 ingress-filtering=yes \
+    frame-types=admit-only-untagged-and-priority-tagged
+/interface bridge vlan
+add bridge=BR vlan-ids=10 tagged=BR untagged=ether2
+add bridge=BR vlan-ids=20 tagged=BR untagged=ether4
+add bridge=BR vlan-ids=30 tagged=BR untagged=ether3
+/interface vlan
+add name=HR interface=BR vlan-id=10
+add name=NOC interface=BR vlan-id=20
+add name=SERVER interface=BR vlan-id=30
+/ip address
+add address=10.0.0.1/28 interface=HR
+add address=10.0.0.17/28 interface=NOC
+add address=10.0.0.33/28 interface=SERVER</code></pre>
+<h3>Step 11 — Create DHCP pools, servers and VLAN filtering</h3><p>The server pool reserves 10.0.0.34 for a static host. Apply VLAN filtering only after the bridge configuration is complete.</p><pre class="config-command"><code>/ip pool
+add name=HR ranges=10.0.0.2-10.0.0.14
+add name=NOC ranges=10.0.0.18-10.0.0.30
+add name=SERVER ranges=10.0.0.35-10.0.0.46
+/ip dhcp-server
+add name=HR interface=HR address-pool=HR disabled=no
+add name=NOC interface=NOC address-pool=NOC disabled=no
+add name=SERVER interface=SERVER address-pool=SERVER disabled=no
+/ip dhcp-server network
+add address=10.0.0.0/28 gateway=10.0.0.1 dns-server=8.8.8.8,1.1.1.1
+add address=10.0.0.16/28 gateway=10.0.0.17 dns-server=8.8.8.8,1.1.1.1
+add address=10.0.0.32/28 gateway=10.0.0.33 dns-server=8.8.8.8,1.1.1.1
+/interface bridge
+set [find name=BR] vlan-filtering=yes</code></pre>
+<h3>Step 12 — Configure recursive default routes on OFFICE-MT</h3><p>Review old conflicting defaults and any office WAN masquerade rules. Remove only identified lab conflicts; NAT stays on the ISP routers. Probe routes must remain pinned to the appropriate core.</p><pre class="config-command"><code>/ip dns
+set servers=8.8.8.8,1.1.1.1
+/ip route
+add dst-address=9.9.9.9/32 gateway=192.168.1.1 scope=10
+add dst-address=1.0.0.1/32 gateway=192.168.1.2 scope=10
+add dst-address=0.0.0.0/0 gateway=9.9.9.9 distance=1 target-scope=11 check-gateway=ping
+add dst-address=0.0.0.0/0 gateway=1.0.0.1 distance=2 target-scope=11 check-gateway=ping</code></pre>
+<h3>Step 13 — Verify ISP MikroTik routers</h3><pre class="config-command"><code>/ip dhcp-client print
+/ip address print
+/ip route print
+/ping 8.8.8.8 count=5
+/ip firewall nat print</code></pre>
+<h3>Step 14 — Verify Cisco routers and core switches</h3><p>Inspect OSPF adjacency, tracking and routing on the appropriate Cisco devices. Verify one redundant path blocks before relying on the switch triangle.</p><pre class="config-command"><code>show ip interface brief
+show ip ospf neighbor
+show ip route
+show ip sla statistics
+show track 1
+show ip route 0.0.0.0</code></pre><pre class="config-command"><code>show vlan
+show ip interface
+show ip route
+show spanning-tree</code></pre>
+<h3>Step 15 — Verify OFFICE-MT and each client</h3><p>Confirm leases, routing and DNS. Test general internet destinations other than the pinned probes; repeat for each VLAN. Only then perform the documented controlled failover test.</p><pre class="config-command"><code>/interface bridge vlan print
+/ip dhcp-server lease print
+/ip route print detail
+/ping 9.9.9.9 count=5
+/ping 1.0.0.1 count=5
+/ping 8.8.8.8 count=5</code></pre>
+<p>Keep existing NAT sessions and possible interruption in mind; the expected automatic recovery still needs measured evidence.</p></div><h2>Real hardware lab and verification</h2><p>Photos supplied on 23 December 2026 show my physical Cisco and MikroTik lab, console configuration, cabling and connectivity testing.</p><div class="dual-evidence-grid"><figure class="dual-evidence-photo"><a href="../../lab-photos/dual-isp/hands-on-1.webp"><img src="../../lab-photos/dual-isp/hands-on-1.webp" loading="lazy" width="960" height="1280" alt="Configuring the physical Cisco and MikroTik lab."></a><figcaption>Configuring the physical Cisco and MikroTik lab.</figcaption></figure><figure class="dual-evidence-photo"><a href="../../lab-photos/dual-isp/device-stack-1.webp"><img src="../../lab-photos/dual-isp/device-stack-1.webp" loading="lazy" width="960" height="1280" alt="Cisco routers and switches connected with Ethernet and console cabling."></a><figcaption>Cisco routers and switches connected with Ethernet and console cabling.</figcaption></figure><figure class="dual-evidence-photo"><a href="../../lab-photos/dual-isp/workstation-1.webp"><img src="../../lab-photos/dual-isp/workstation-1.webp" loading="lazy" width="1280" height="960" alt="Workstation and network equipment used for configuration."></a><figcaption>Workstation and network equipment used for configuration.</figcaption></figure><figure class="dual-evidence-photo"><a href="../../lab-photos/dual-isp/router-ping.webp"><img src="../../lab-photos/dual-isp/router-ping.webp" loading="lazy" width="1280" height="960" alt="Router-3 PuTTY console: 5 of 5 ping replies to 1.1.1.1, with 1/4/8 ms min/avg/max latency."></a><figcaption>Router-3 PuTTY console: 5 of 5 ping replies to 1.1.1.1, with 1/4/8 ms min/avg/max latency.</figcaption></figure><figure class="dual-evidence-photo"><a href="../../lab-photos/dual-isp/client-trace-1.webp"><img src="../../lab-photos/dual-isp/client-trace-1.webp" loading="lazy" width="1280" height="960" alt="Client traceroute reached 1.1.1.1 at hop 13."></a><figcaption>Client traceroute reached 1.1.1.1 at hop 13.</figcaption></figure></div><details class="dual-evidence-more"><summary>View four additional lab photos</summary><div class="dual-evidence-grid"><figure class="dual-evidence-photo"><a href="../../lab-photos/dual-isp/hands-on-2.webp"><img src="../../lab-photos/dual-isp/hands-on-2.webp" loading="lazy" width="960" height="1280" alt="Hands-on console work, second view."></a><figcaption>Hands-on console work, second view.</figcaption></figure><figure class="dual-evidence-photo"><a href="../../lab-photos/dual-isp/device-stack-2.webp"><img src="../../lab-photos/dual-isp/device-stack-2.webp" loading="lazy" width="960" height="1280" alt="Physical device stack and cabling, alternate view."></a><figcaption>Physical device stack and cabling, alternate view.</figcaption></figure><figure class="dual-evidence-photo"><a href="../../lab-photos/dual-isp/workstation-2.webp"><img src="../../lab-photos/dual-isp/workstation-2.webp" loading="lazy" width="1280" height="960" alt="Lab workstation, alternate view."></a><figcaption>Lab workstation, alternate view.</figcaption></figure><figure class="dual-evidence-photo"><a href="../../lab-photos/dual-isp/client-trace-2.webp"><img src="../../lab-photos/dual-isp/client-trace-2.webp" loading="lazy" width="1280" height="960" alt="Completed traceroute and repeat test in progress."></a><figcaption>Completed traceroute and repeat test in progress.</figcaption></figure></div></details><h2>Observed connectivity results</h2><ul><li>Router-3 successfully pinged 1.1.1.1: 5/5 replies (100% success), round-trip time 1/4/8 ms (min/avg/max).</li><li>A Windows client traceroute reached 1.1.1.1 at hop 13. The visible route passes through CORE2, R3 and R2 toward ISP1. Intermediate timeout responses do not prevent the destination responding.</li></ul><p><strong>Evidence status:</strong> This confirms connectivity in the photographed lab. It does not demonstrate independent ISP2 switchover, implementation of every corrected command, or measured failover recovery time.</p><h2>Failover test plan</h2>
 <p>Check <code>show ip ospf neighbor</code>, <code>show track</code> and <code>show ip route</code> before interrupting the primary uplink. Repeat a ping and traceroute from each VLAN, verify the independent alternate ISP egress and return route, record recovery time, then restore the preferred uplink and confirm recovery. This switchover test remains to be recorded.</p></section><a class="btn mt-6" href="../../#labs">All case studies</a></main></body></html>
